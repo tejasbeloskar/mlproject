@@ -1,5 +1,6 @@
 import os
 import sys
+import pickle
 import dill # pyright: ignore[reportMissingImports]
 
 import pandas as pd # pyright: ignore[reportMissingModuleSource]
@@ -48,3 +49,11 @@ def evaluate_model(X_train, y_train, X_test, y_test, models, param):
 
     except Exception as e:
         raise CustomException(e, sys) from e
+
+def load_object(file_path):
+    try:
+        with open (file_path, "rb") as file_obj:
+            return pickle.load(file_obj)
+
+    except Exception as e:
+        raise CustomException(e, sys)
